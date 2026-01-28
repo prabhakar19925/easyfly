@@ -14,13 +14,13 @@ pipeline {
                 }      
              }
         }
-        stage('static code analsis'){
-             steps{
-                 withMaven(maven: 'maven3.9.9') {
-                 sh 'mvn sonar:sonar  -Dsonar.host.url=http://localhost:9000/ -Dsonar.login=sqa_32381957f77f4d968f56b14635e07c4d7befb174'
-                }      
-             }
-        }
+       // stage('static code analsis'){
+        //     steps{
+        //         withMaven(maven: 'maven3.9.9') {
+       //          sh 'mvn sonar:sonar  -Dsonar.host.url=http://localhost:9000/ -Dsonar.login=sqa_32381957f77f4d968f56b14635e07c4d7befb174'
+       //         }      
+       //      }
+       // }
       stage('test'){
              steps{
                  withMaven(maven: 'maven3.9.9') {
@@ -44,4 +44,5 @@ pipeline {
         }
 
     }
+
 }
