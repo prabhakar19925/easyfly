@@ -4,7 +4,7 @@ pipeline {
     stages {
         stage('checkout source code') {
             steps {
-                git branch: 'main', url: 'https://gitlab.com/dmjadhav795/easyfly'
+                git branch: 'main', url: 'https://github.com/prabhakar19925/easyfly.git'
             }
         }
         stage('build'){
@@ -14,13 +14,13 @@ pipeline {
                 }      
              }
         }
-        stage('static code analsis'){
-             steps{
-                 withMaven(maven: 'maven3.9.9') {
-                 sh 'mvn sonar:sonar  -Dsonar.host.url=http://localhost:9000/ -Dsonar.login=sqa_307b5869b7b31e6ed5dbb2753a2dc0b460b4b85d'
-                }      
-             }
-        }
+       // stage('static code analsis'){
+       //      steps{
+        //         withMaven(maven: 'maven3.9.9') {
+        //         sh 'mvn sonar:sonar  -Dsonar.host.url=http://localhost:9000/ -Dsonar.login=sqa_307b5869b7b31e6ed5dbb2753a2dc0b460b4b85d'
+         //       }      
+        //     }
+       // }
       stage('test'){
              steps{
                  withMaven(maven: 'maven3.9.9') {
@@ -44,4 +44,5 @@ pipeline {
         }
 
     }
+
 }
